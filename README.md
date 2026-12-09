@@ -1,22 +1,42 @@
-# A Birthday Story — Khizzzyyy
+# A Birthday Story
 
-A responsive, single-page birthday story inspired by the supplied screen recording.
+A responsive, static birthday story with a private editor powered by Cloudflare Pages Functions.
 
-## Personalise it
-1. Open `index.html` in a browser, or deploy the folder to Vercel.
-2. Tap **Edit page** in the top-right corner.
-3. Change the birthday girl's name (default: **Khizzzyyy**) and wisher's name (default: **Almirrr**).
-4. Change the secret entry code, date, page time, and the time displayed in the footer, plus whether that time is shown.
-5. Upload a different image for any of the named photo frames, then tap **Save changes**.
+## Edit the website
 
-Images and settings are stored in the browser's local storage on that device. For the changes to be visible to other visitors, use the editor on the deployed site and then make the same image/settings changes in the project source, or add a backend/database. The selected date and time are displayed on the page; the footer time uses the exact time you set.
+1. Open your deployed website and visit **/admin.html**.
+2. Sign in with the password you set in Cloudflare.
+3. Edit the text fields or upload photos.
+4. Press **Publish text changes** or **Upload selected photos**.
 
-## Run locally
-Open `index.html` in a modern browser. No build step or dependencies are required.
+Publishing writes the changes to this GitHub repository. Cloudflare Pages automatically rebuilds and publishes the updated public site. Photos are saved in the `images/` folder and their paths are added to `content.json`.
 
-## Deploy
-Import this folder into a Vercel project as a static site. The root directory should contain `index.html`, `style.css`, and `script.js`.
+## Required Cloudflare Pages setup
 
+**Important:** GitHub Pages cannot run the private API in `functions/api/admin.js`. Deploy this repository as a **Cloudflare Pages** project for the editor to work. The repository currently also contains a GitHub Pages workflow; that workflow does not run Cloudflare Functions.
 
-## Included birthday photos
-All 13 supplied photos are bundled in the `images/` folder and assigned to the 13 story frames in upload order. The frames use `background-size: contain` so the complete photo remains visible rather than being cropped. You can still replace individual images using **Edit page**.
+1. In Cloudflare, open **Workers & Pages** and create a **Pages** project connected to this GitHub repository.
+2. Choose branch `main`.
+3. Set the build command to blank / no build command.
+4. Set the build output directory to `.` (the repository root).
+5. Deploy the project. Cloudflare Pages detects the `functions/` directory automatically.
+6. In the Pages project, open **Settings → Variables and Secrets** (the wording may vary) and add these as encrypted secrets:
+   - `ADMIN_PASSWORD`: a strong, unique password only you know.
+   - `SESSION_SECRET`: a long random secret, at least 32 characters.
+   - `GITHUB_TOKEN`: a GitHub fine-grained personal access token for this repository, with **Contents: Read and write** permission only.
+7. Redeploy the Pages project after adding the secrets.
+
+Use a fine-grained token restricted to this repository. Never put the GitHub token or admin password in `index.html`, `admin.js`, or any other public file. If you previously exposed a GitHub token in public code or chat, revoke it and create a new one.
+
+Once Cloudflare Pages is deployed and the three secrets are configured, open `https://YOUR-CLOUDFLARE-SITE/admin.html`. The admin session expires after 12 hours. Keep the admin URL and password private.
+
+## Content and photos
+
+- Public text is stored in `content.json`.
+- Photos uploaded in the editor are committed to `images/`.
+- The welcome keypad on the public page is only a decorative intro. It is not a password gate and does not protect page content.
+- The editor password protects publishing actions; the public website and its published content remain public by design.
+
+## Accessibility and maintenance
+
+The page uses semantic HTML, responsive layouts, descriptive photo alt text, lazy-loaded gallery images, and keyboard-operable controls. Keep image files reasonably small (the editor accepts images up to 7 MB each).
