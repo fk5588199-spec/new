@@ -51,6 +51,7 @@ export async function onRequestPost({request,env}){
    if(!body.content||typeof body.content!=='object'||Array.isArray(body.content))return json({error:'Invalid content.'},400);
    const allowed=['headline','date','introTitle','introBody','memoryTitle','memoryBody','galleryTitle','galleryBody','detailsTitle','detailsBody','quizTitle','cakeTitle','letterTitle','letterBody','signature','finalTitle','finalBody','footer'];
    const safe={...current.content,images:Array.isArray(current.content.images)?current.content.images:[]};
+   if(Array.isArray(body.content.images))safe.images=body.content.images.filter(path=>typeof path==='string'&&/^\\/images\\/[A-Za-z0-9._-]+$/.test(path));
    for(const key of allowed)if(typeof body.content[key]==='string')safe[key]=body.content[key].slice(0,5000);
    const sha=await writeContent(safe,current.sha,env);
    return json({ok:true,content:safe,sha});
