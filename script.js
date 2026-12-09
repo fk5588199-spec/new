@@ -22,7 +22,7 @@
     grid.replaceChildren();
     images.forEach((src,i)=>{
       const im=document.createElement('img');
-      im.src=src; im.alt='Birthday memory '+(i+1); im.loading='lazy';
+      im.src=src; im.alt='Birthday memory '+(i+1); im.loading='lazy'; im.addEventListener('load',()=>im.classList.add('in'));
       im.addEventListener('click',()=>{ $('#lbimg').src=src; $('#lb').classList.add('show'); });
       im.onerror=()=>im.remove(); grid.appendChild(im);
     });
