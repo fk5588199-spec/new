@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160f14">
+<title>A Birthday Story for Khizzzyyy</title>
+<style>
+:root{--bg:#160f14;--card:#241822;--ink:#f6e9ee;--muted:#c7aab6;--accent:#e8a0b8;--gold:#f0cf92}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
+body.locked{overflow:hidden}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:64px 22px}
+.eyebrow{font:600 .75rem/1 system-ui,sans-serif;letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+h1,h2{font-weight:400;line-height:1.2;margin-bottom:14px}
+h1{font-size:clamp(2rem,7vw,3.6rem)}
+h2{font-size:clamp(1.6rem,5vw,2.6rem)}
+p{max-width:560px;color:var(--muted);margin:8px auto}
+em{color:var(--gold)}
+#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 20%,#2c1a27,var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;transition:opacity .8s,visibility .8s}
+#gate.open{opacity:0;visibility:hidden}
+.dots{display:flex;gap:14px;margin:18px 0}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent)}
+.dots i.on{background:var(--accent)}
+.pad{display:grid;grid-template-columns:repeat(3,68px);gap:12px;margin-top:6px}
+.pad button{height:56px;border-radius:14px;border:1px solid #4a3345;background:var(--card);color:var(--ink);font:1.2rem system-ui,sans-serif;cursor:pointer}
+.pad button:active{background:#3a2536}
+.pad .sm{font-size:.7rem;letter-spacing:.08em}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#msg{height:22px;margin-top:14px;font:.85rem system-ui,sans-serif;color:var(--accent)}
+.date{font:.8rem system-ui,sans-serif;letter-spacing:.2em;color:var(--gold);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;width:100%;max-width:900px;margin-top:22px}
+.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;cursor:pointer;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.grid img.in{opacity:1;transform:none}
+#lb{position:fixed;inset:0;background:rgba(10,5,9,.94);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+#lb.show{display:flex}
+#lb img{max-width:100%;max-height:92vh;border-radius:10px}
+#lb b{position:absolute;top:14px;right:22px;font:2rem system-ui;cursor:pointer}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.opts button,.btn{padding:12px 20px;border-radius:30px;border:1px solid var(--accent);background:transparent;color:var(--ink);font:.95rem system-ui,sans-serif;cursor:pointer;user-select:none;-webkit-user-select:none}
+.opts button.ok{background:#2d5a45;border-color:#2d5a45}
+.opts button.no{background:#5a2d3a;border-color:#5a2d3a}
+.cake{font-size:4rem;margin:16px 0}
+.flame{display:inline-block;transition:opacity .5s}
+.bar{width:220px;height:6px;border-radius:6px;background:#3a2536;margin:16px auto;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--gold)}
+.sig{font-size:1.1rem;color:var(--ink);margin-top:14px}
+footer{padding:30px;text-align:center;color:var(--muted);font:.8rem system-ui,sans-serif}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <div class="eyebrow">✧ A private surprise ✧</div>
+  <h1>A little surprise is waiting for you.</h1>
+  <p>A story made for one very special person.</p>
+  <h2 style="font-size:1.3rem;margin-top:22px">Enter the secret code</h2>
+  <p style="margin-top:0">Four little digits. You know the one.</p>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad"></div>
+  <div id="msg"></div>
+</div>
+
+<section id="s1">
+  <div class="eyebrow">A little story, made with love</div>
+  <h1 class="reveal">Happy Birthday, Khizzzyyy.</h1>
+  <div class="date">11 DEC 2007</div>
+  <p style="margin-top:26px">Scroll to begin ↓</p>
+</section>
+
+<section>
+  <div class="eyebrow reveal">01 · The beginning</div>
+  <h2 class="reveal">Some people make ordinary days glow.</h2>
+  <p class="reveal">And somehow, without even trying, you make the little moments feel a little more special.</p>
+</section>
+
+<section>
+  <div class="eyebrow reveal">02 · One of those little moments</div>
+  <h2 class="reveal">The Laughs In Between</h2>
+  <p class="reveal">Not every good memory needs a perfect plan. Sometimes the best ones are the random conversations and the unexpected smiles.</p>
+</section>
+
+<section>
+  <div class="eyebrow reveal">A few favourite frames</div>
+  <h2 class="reveal">A gallery that feels more like a memory wall.</h2>
+  <p class="reveal">Tap any photograph to open it full-screen.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section>
+  <div class="eyebrow reveal">Chapter 03 · The details</div>
+  <h2 class="reveal">One frame at a time, it becomes a whole story.</h2>
+  <p class="reveal"><em>memory 01 · memory 02 · memory 03</em></p>
+  <p class="reveal">The collage builds itself as you scroll — each photo gets its own moment before joining the wall.</p>
+</section>
+
+<section>
+  <div class="eyebrow reveal">A little memory game</div>
+  <p class="reveal">Question 1 / 1</p>
+  <h2 class="reveal">Which chapter fits this memory best?</h2>
+  <div class="opts reveal" id="quiz">
+    <button data-r="no">The Beginning</button>
+    <button data-r="no">The Finale</button>
+    <button data-r="ok">All the little moments</button>
+  </div>
+  <p id="qres" style="min-height:28px"></p>
+</section>
+
+<section>
+  <div class="eyebrow reveal">Make a little wish</div>
+  <h2 class="reveal">A birthday isn't complete without a candle moment.</h2>
+  <p class="reveal">Press and hold the button to blow out the candles.</p>
+  <div class="cake reveal">🎂<span class="flame" id="flame">🕯️🕯️🕯️🕯️</span></div>
+  <div class="bar"><span id="barfill"></span></div>
+  <button class="btn" id="blow">✧ Hold to blow</button>
+  <p id="wish" style="min-height:28px;margin-top:14px"></p>
+</section>
+
+<section>
+  <div class="eyebrow reveal">For her name</div>
+  <h2 class="reveal">Happy Birthday, Khizzzyyy.</h2>
+  <p class="reveal">Almirrr wanted to make something that feels a little more personal than an ordinary birthday message.</p>
+  <p class="reveal">May this next chapter bring you soft mornings, loud laughter, beautiful surprises, and memories worth keeping.</p>
+  <p class="sig reveal">With warm wishes,<br><b>Almirrr</b></p>
+</section>
+
+<section>
+  <div class="eyebrow reveal">One last little note</div>
+  <h2 class="reveal">Happy Birthday, Khizzzyyy.</h2>
+  <p class="reveal">I hope this year brings you calm days, exciting beginnings, good people, and memories you will always want to keep.</p>
+  <p class="reveal">Thank you for being part of the memories.</p>
+  <button class="btn" style="margin-top:22px" onclick="window.scrollTo({top:0})">↻ Replay our story</button>
+</section>
+
+<footer>Made with care by Almirrr · ✧ A little story ✧</footer>
+
+<div id="lb"><b id="lbx">×</b><img id="lbimg" alt=""></div>
+
+<script>
+(function(){
+  var CODE="1112";
+  // Photos in the order they were selected. Put files in a "photos" folder.
+  var PHOTOS=[];
+  for(var i=1;i<=13;i++){PHOTOS.push("photos/photo-"+(i<10?"0":"")+i+".jpg");}
+
+  var entry="", dots=document.querySelectorAll("#dots i"), msg=document.getElementById("msg"), gate=document.getElementById("gate");
+  var pad=document.getElementById("pad");
+  ["1","2","3","4","5","6","7","8","9","CLEAR","0","⌫"].forEach(function(k){
+    var b=document.createElement("button"); b.textContent=k;
+    if(k==="CLEAR"||k==="⌫") b.className="sm";
+    b.onclick=function(){press(k)}; pad.appendChild(b);
+  });
+  function render(){dots.forEach(function(d,i){d.className=i<entry.length?"on":""})}
+  function press(k){
+    if(k==="CLEAR"){entry=""}
+    else if(k==="⌫"){entry=entry.slice(0,-1)}
+    else if(entry.length<4){entry+=k}
+    render(); msg.textContent="";
+    if(entry.length===4){
+      if(entry===CODE){
+        gate.classList.add("open"); document.body.classList.remove("locked"); window.scrollTo(0,0);
+      } else {
+        msg.textContent="That's not it — try again.";
+        pad.classList.add("shake"); setTimeout(function(){pad.classList.remove("shake")},400);
+        entry=""; setTimeout(render,300);
+      }
+    }
+  }
+  document.addEventListener("keydown",function(e){
+    if(gate.classList.contains("open"))return;
+    if(/^[0-9]$/.test(e.key))press(e.key);
+    else if(e.key==="Backspace")press("⌫");
+  });
+
+  var grid=document.getElementById("grid"), lb=document.getElementById("lb"), lbimg=document.getElementById("lbimg");
+  PHOTOS.forEach(function(src,i){
+    var im=document.createElement("img"); im.src=src; im.loading="lazy"; im.alt="Memory "+(i+1);
+    im.onerror=function(){im.style.display="none"};
+    im.onclick=function(){lbimg.src=src; lb.classList.add("show")};
+    grid.appendChild(im);
+  });
+  lb.onclick=function(){lb.classList.remove("show")};
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in")}})},{threshold:.15});
+  document.querySelectorAll(".reveal,.grid img").forEach(function(el){io.observe(el)});
+  new MutationObserver(function(){document.querySelectorAll(".grid img:not(.in)").forEach(function(el){io.observe(el)})}).observe(grid,{childList:true});
+
+  document.querySelectorAll("#quiz button").forEach(function(b){
+    b.onclick=function(){
+      b.classList.add(b.dataset.r);
+      document.getElementById("qres").textContent=b.dataset.r==="ok"?"Exactly. All of them. ✧":"Close — but try another.";
+    };
+  });
+
+  var blow=document.getElementById("blow"), fill=document.getElementById("barfill"), flame=document.getElementById("flame"), wish=document.getElementById("wish"), t=null, p=0, done=false;
+  function start(e){if(e)e.preventDefault(); if(done)return; clearInterval(t); t=setInterval(function(){p+=2.5; fill.style.width=p+"%"; if(p>=100){clearInterval(t); done=true; flame.style.opacity=0; wish.textContent="Make a wish, Khizzzyyy. ✧"; blow.textContent="✧ Wish made";}},100)}
+  function stop(){clearInterval(t); if(!done){p=0; fill.style.width="0"}}
+  ["mousedown","touchstart"].forEach(function(ev){blow.addEventListener(ev,start)});
+  ["mouseup","mouseleave","touchend","touchcancel"].forEach(function(ev){blow.addEventListener(ev,stop)});
+})();
+</script>
+</body>
+</html>
